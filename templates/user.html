@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+# Личный кабинет
+
+Вы вошли как {{ current_user.login }}
+
+# Мои брони
+
+<table>
+    <tr>
+        <th>Аудитория</th>
+        <th>Начало</th>
+        <th>Конец</th>
+        <th>Цель</th>
+        <th>Статус</th>
+        <th></th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.room.name }}</td>
+        <td>{{ booking.start_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.end_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.purpose }}</td>
+        <td>
+            {% if booking.end_time < now %}
+                Завершена
+            {% elif booking.start_time <= now <= booking.end_time %}
+                Идёт сейчас
+            {% else %}
+                Ожидается
+            {% endif %}
+        </td>
+        <td>
+            {% if booking.end_time > now %}
+            <!-- FORM SECTION -->
+            <form class="inline" method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+                <button>Отменить</button>
+            </form>
+            <!-- END FORM SECTION -->
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if not bookings %}У вас пока нет броней.{% endif %}
+
+<a href="{{ url_for('rooms') }}">К списку аудиторий</a>
+
+{% endblock %}

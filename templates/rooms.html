@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
 
+<h3>Аудитории</h3>
+
 <table>
     <tr>
         <th>Аудитория</th>
@@ -18,4 +20,25 @@
     {% endfor %}
 </table>
 
-<!-- Список броней для каждой аудитории -->
+<h3>Ближайшие брони (7 дней)</h3>
+
+<table>
+    <tr>
+        <th>Аудитория</th>
+        <th>Начало</th>
+        <th>Конец</th>
+        <th>Цель</th>
+        <th>Кто забронировал</th>
+    </tr>
+    {% for booking in upcoming %}
+    <tr>
+        <td>{{ booking.room.name }}</td>
+        <td>{{ booking.start_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.end_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.purpose }}</td>
+        <td>{{ booking.user.login }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

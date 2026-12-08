@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+# Все бронирования
+
+<table>
+    <tr>
+        <th>id</th>
+        <th>Аудитория</th>
+        <th>Пользователь</th>
+        <th>Начало</th>
+        <th>Конец</th>
+        <th>Цель</th>
+        <th></th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.room.name }}</td>
+        <td>{{ booking.user.login }}</td>
+        <td>{{ booking.start_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.end_time.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ booking.purpose }}</td>
+        <td>
+            {% if booking.end_time > now %}
+            <!-- FORM SECTION -->
+            <form class="inline" method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+                <input type="hidden" name="back" value="{{ url_for('admin_bookings') }}">
+                [Button: Отменить]
+            </form>
+            <!-- END FORM SECTION -->
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

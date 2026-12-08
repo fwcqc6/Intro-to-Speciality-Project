@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Аудитории (админ)</h3>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<h4>Добавить аудиторию</h4>
+
+<!-- FORM SECTION -->
+<form method="post">
+    <input type="hidden" name="action" value="add">
+    <p><input type="text" name="name" placeholder="Название, напр. А-405" required></p>
+    <p><input type="number" name="capacity" placeholder="Вместимость" min="1" required></p>
+    <p><input type="text" name="equipment" placeholder="Оборудование: проектор, доска"></p>
+    <button>Добавить</button>
+</form>
+<!-- END FORM SECTION -->
+
+<h4>Существующие аудитории</h4> 
+
+<table>
+    <tr>
+        <th>id</th>
+        <th>Название</th>
+        <th>Вместимость</th>
+        <th>Оборудование</th>
+        <th>Изменить</th>
+        <th>Удалить</th>
+    </tr>
+    {% for room in rooms %}
+    <tr>
+        <!-- Редактирование: каждая строка — своя форма -->
+        <form method="post">
+            <input type="hidden" name="action" value="edit">
+            <input type="hidden" name="room_id" value="{{ room.id }}">
+            <td>{{ room.id }}</td>
+            <td><input type="text" name="name" value="{{ room.name }}"></td>
+            <td><input type="number" name="capacity" value="{{ room.capacity }}" min="1"></td>
+            <td><input type="text" name="equipment" value="{{ room.equipment }}"></td>
+            <button>Сохранить</button>
+        </form>
+        <!-- Удаление -->
+        <form method="post">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="room_id" value="{{ room.id }}">
+            <button>Удалить</button>
+        </form>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

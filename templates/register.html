@@ -1,12 +1,18 @@
 {% extends "base.html" %}
-
 {% block content %}
-<h1>Регистрация</h1>
-<form method="post" action="{{ url_for('register') }}">
-  <input name="username" placeholder="Логин">
-  <input name="password" type="password"
-    placeholder="Пароль">
-  <button>Зарегистрироваться</button>
+
+# Регистрация
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<!-- FORM SECTION -->
+<form method="post">
+    <p><input type="text" name="login" placeholder="Логин" required></p>
+    <p><input type="password" name="password" placeholder="Пароль" required></p>
+    <button>Зарегистрироваться</button>
 </form>
-<a href="{{ url_for('login') }}">Вход</a>
+<!-- END FORM SECTION -->
+
+Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+
 {% endblock %}

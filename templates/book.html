@@ -1,3 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+# Бронирование: {{ room.name }}
+Вместимость: {{ room.capacity }}, оборудование: {{ room.equipment }}
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<!-- FORM SECTION -->
 <form method="post">
     <p>
         <label>Начало:</label>
@@ -15,3 +24,8 @@
     </p>
     <button>Забронировать</button>
 </form>
+<!-- END FORM SECTION -->
+
+<a href="{{ url_for('rooms') }}">Назад к списку</a>
+
+{% endblock %}
