@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-# Все бронирования
+<h2>Все бронирования</h2>
 
 <table>
     <tr>
@@ -26,7 +26,7 @@
             <!-- FORM SECTION -->
             <form class="inline" method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
                 <input type="hidden" name="back" value="{{ url_for('admin_bookings') }}">
-                [Button: Отменить]
+                <button>Отменить</button>
             </form>
             <!-- END FORM SECTION -->
             {% endif %}

@@ -264,7 +264,8 @@ def admin_bookings():
     all_bookings = db.session.scalars(
         db.select(Booking).order_by(Booking.start_time)
     ).all()
-    return render_template("admin_bookings.html", bookings=all_bookings, now=datetime.now)
+    now = datetime.now()
+    return render_template("admin_bookings.html", bookings=all_bookings, now=now)
 
 
 @app.route("/admin/rooms", methods=["GET", "POST"])

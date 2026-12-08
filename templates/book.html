@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-# Бронирование: {{ room.name }}
+<h2>Бронирование: {{ room.name }}</h2>
 Вместимость: {{ room.capacity }}, оборудование: {{ room.equipment }}
 
 {% if error %}<p class="error">{{ error }}</p>{% endif %}

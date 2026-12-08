@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h3>Аудитории (админ)</h3>
+<h2>Аудитории (админ)</h2>
 
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 
-<h4>Добавить аудиторию</h4>
+<h3>Добавить аудиторию</h3>
 
 <!-- FORM SECTION -->
 <form method="post">
@@ -17,37 +17,46 @@
 </form>
 <!-- END FORM SECTION -->
 
-<h4>Существующие аудитории</h4> 
-
+<h3>Существующие аудитории</h3> 
 <table>
-    <tr>
-        <th>id</th>
-        <th>Название</th>
-        <th>Вместимость</th>
-        <th>Оборудование</th>
-        <th>Изменить</th>
-        <th>Удалить</th>
-    </tr>
-    {% for room in rooms %}
-    <tr>
-        <!-- Редактирование: каждая строка — своя форма -->
-        <form method="post">
-            <input type="hidden" name="action" value="edit">
-            <input type="hidden" name="room_id" value="{{ room.id }}">
+    <thead>
+        <tr>
+            <th scope="col">id</th>
+            <th scope="col">Название</th>
+            <th scope="col">Вместимость</th>
+            <th scope="col">Оборудование</th>
+            <th scope="col">Изменить</th>
+            <th scope="col">Удалить</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr>
             <td>{{ room.id }}</td>
-            <td><input type="text" name="name" value="{{ room.name }}"></td>
-            <td><input type="number" name="capacity" value="{{ room.capacity }}" min="1"></td>
-            <td><input type="text" name="equipment" value="{{ room.equipment }}"></td>
-            <button>Сохранить</button>
-        </form>
-        <!-- Удаление -->
-        <form method="post">
-            <input type="hidden" name="action" value="delete">
-            <input type="hidden" name="room_id" value="{{ room.id }}">
-            <button>Удалить</button>
-        </form>
-    </tr>
-    {% endfor %}
+            <td><input type="text" name="name" value="{{ room.name }}" form="edit-{{ room.id }}"></td>
+            <td><input type="number" name="capacity" value="{{ room.capacity }}" min="1" form="edit-{{ room.id }}"></td>
+            <td><input type="text" name="equipment" value="{{ room.equipment }}" form="edit-{{ room.id }}"></td>
+            <td>
+                <button type="submit" form="edit-{{ room.id }}">Сохранить</button>
+            </td>
+            <td>
+                <button type="submit" form="delete-{{ room.id }}">Удалить</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
+
+{# Формы — вне таблицы, но связаны с полями через id #}
+{% for room in rooms %}
+<form id="edit-{{ room.id }}" method="post">
+    <input type="hidden" name="action" value="edit">
+    <input type="hidden" name="room_id" value="{{ room.id }}">
+</form>
+<form id="delete-{{ room.id }}" method="post">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="room_id" value="{{ room.id }}">
+</form>
+{% endfor %}
 
 {% endblock %}
