@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" action="{{ url_for('register') }}">
+  <input name="username" placeholder="Логин">
+  <input name="password" type="password"
+    placeholder="Пароль">
+  <button>Зарегистрироваться</button>
+</form>
+<a href="{{ url_for('login') }}">Вход</a>
+{% endblock %}

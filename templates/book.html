@@ -1,0 +1,17 @@
+<form method="post">
+    <p>
+        <label>Начало:</label>
+        <input type="datetime-local" name="start_time"
+               value="{{ start_value or '' }}" required>
+    </p>
+    <p>
+        <label>Конец:</label>
+        <input type="datetime-local" name="end_time"
+               value="{{ end_value or '' }}" required>
+    </p>
+    <p>
+        <label>Цель бронирования:</label>
+        <input type="text" name="purpose" placeholder="Например: встреча кружка">
+    </p>
+    <button>Забронировать</button>
+</form>

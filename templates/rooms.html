@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<table>
+    <tr>
+        <th>Аудитория</th>
+        <th>Вместимость</th>
+        <th>Оборудование</th>
+        <th></th>
+    </tr>
+    {% for room in rooms %}
+    <tr>
+        <td>{{ room.name }}</td>
+        <td>{{ room.capacity }}</td>
+        <td>{{ room.equipment }}</td>
+        <td><a href="{{ url_for('book', room_id=room.id) }}">Забронировать</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Список броней для каждой аудитории -->
