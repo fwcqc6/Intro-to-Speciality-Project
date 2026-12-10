@@ -10,7 +10,8 @@
 <!-- FORM SECTION -->
 <form method="post">
     <input type="hidden" name="action" value="add">
-    <p><input type="text" name="name" placeholder="Название, напр. А-405" required></p>
+    <p><input type="text" name="name" placeholder="Название, напр. 405" required></p>
+    <p><input type="text" name="type" placeholder="Тип, напр. семинарская аудитория" required></p>
     <p><input type="number" name="capacity" placeholder="Вместимость" min="1" required></p>
     <p><input type="text" name="equipment" placeholder="Оборудование: проектор, доска"></p>
     <button>Добавить</button>
@@ -23,6 +24,7 @@
         <tr>
             <th scope="col">id</th>
             <th scope="col">Название</th>
+            <th scope="col">Тип</th>
             <th scope="col">Вместимость</th>
             <th scope="col">Оборудование</th>
             <th scope="col">Изменить</th>
@@ -34,6 +36,7 @@
         <tr>
             <td>{{ room.id }}</td>
             <td><input type="text" name="name" value="{{ room.name }}" form="edit-{{ room.id }}"></td>
+            <td><input type="text" name="type" value="{{ room.type }}" form="edit-{{ room.id }}"></td>
             <td><input type="number" name="capacity" value="{{ room.capacity }}" min="1" form="edit-{{ room.id }}"></td>
             <td><input type="text" name="equipment" value="{{ room.equipment }}" form="edit-{{ room.id }}"></td>
             <td>

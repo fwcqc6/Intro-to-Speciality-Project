@@ -7,6 +7,7 @@
 <table>
     <tr>
         <th>Аудитория</th>
+        <th>Тип</th>
         <th>Вместимость</th>
         <th>Оборудование</th>
         <th></th>
@@ -14,6 +15,7 @@
     {% for room in rooms %}
     <tr>
         <td>{{ room.name }}</td>
+        <td>{{ room.type }}</td>
         <td>{{ room.capacity }}</td>
         <td>{{ room.equipment }}</td>
         <td><a href="{{ url_for('book', room_id=room.id) }}">Забронировать</a></td>

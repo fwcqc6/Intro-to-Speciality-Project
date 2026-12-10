@@ -202,6 +202,7 @@ def admin_rooms():
         if action == "add":
             room = Room(
                 name=request.form["name"],
+                type=request.form["type"],
                 capacity=int(request.form["capacity"]),
                 equipment=request.form.get("equipment", ""),
             )
@@ -209,6 +210,7 @@ def admin_rooms():
         elif action == "edit":
             room = db.get_or_404(Room, int(request.form["room_id"]))
             room.name = request.form["name"]
+            room.type = request.form["type"]
             room.capacity = int(request.form["capacity"])
             room.equipment = request.form.get("equipment", "")
         elif action == "delete":

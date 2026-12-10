@@ -2,7 +2,7 @@
 {% block content %}
 
 <h2>Бронирование: {{ room.name }}</h2>
-Вместимость: {{ room.capacity }}, оборудование: {{ room.equipment }}
+Тип: {{ room.type }}, вместимость: {{ room.capacity }}, оборудование: {{ room.equipment }}
 
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 
