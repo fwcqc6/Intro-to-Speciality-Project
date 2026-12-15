@@ -125,8 +125,22 @@ def book(room_id):
     """Забронировать аудиторию."""
     room = db.get_or_404(Room, room_id)
     if request.method == "POST":
-        start = datetime.fromisoformat(request.form["start_time"])
-        end = datetime.fromisoformat(request.form["end_time"])
+
+        year = datetime.now().year
+        try:
+            date = datetime.strptime(request.form["date"],"%d.%m")
+            start_time = datetime.strptime(request.form["start_time"],"%H-%M")
+            end_time = datetime.strptime(request.form["end_time"],"%H-%M")
+        except(ValueError, TypeError):
+            error = "Некорректный формат даты или времени"
+            return render_template("book.html", room=room, error=error,
+                                    date_value=request.form["date"],
+                                    start_value=request.form["start_time"],
+                                    end_value=request.form["end_time"])
+
+        start = datetime(year, date.month, date.day, start_time.hour, start_time.minute)
+        end = datetime(year, date.month, date.day, end_time.hour, end_time.minute)
+        
         purpose = request.form.get("purpose", "")
 
         error = validate_booking(room, start, end)
@@ -135,8 +149,9 @@ def book(room_id):
                 error = "Аудитория занята в это время (с учётом буфера 15 минут)"
         if error:
             return render_template("book.html", room=room, error=error,
-                                   start_value=request.form["start_time"],
-                                   end_value=request.form["end_time"])
+                                    date_value=request.form["date"],
+                                    start_value=request.form["start_time"],
+                                    end_value=request.form["end_time"])
 
         booking = Booking(room_id=room.id, user_id=current_user.id,
                           start_time=start, end_time=end, purpose=purpose)

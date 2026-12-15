@@ -9,13 +9,18 @@
 <!-- FORM SECTION -->
 <form method="post">
     <p>
+        <label>Дата:</label>
+        <input type="text" name="date" placeholder="ДД.ММ"
+               value="{{ date_value or '' }}" required>
+    </p>
+    <p>
         <label>Начало:</label>
-        <input type="datetime-local" name="start_time"
+        <input type="text" name="start_time" placeholder="чч-мм"
                value="{{ start_value or '' }}" required>
     </p>
     <p>
         <label>Конец:</label>
-        <input type="datetime-local" name="end_time"
+        <input type="text" name="end_time" placeholder="чч-мм"
                value="{{ end_value or '' }}" required>
     </p>
     <p>
