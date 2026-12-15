@@ -15,7 +15,7 @@ WORK_END = 21                           # до 21:00
 MIN_DURATION = timedelta(minutes=30)    # минимальная длительность брони
 MAX_DURATION = timedelta(hours=4)       # максимальная длительность брони
 MAX_ACTIVE_BOOKINGS = 3                 # лимит активных броней на пользователя
-
+MAX_BOOKING_DAYS = timedelta(days=30)   # количество дней от текущей даты, которое определяет интервал бронирования в будущем
 
 # ---- Вспомогательная логика (сервисный слой) ----
 
@@ -41,6 +41,8 @@ def validate_booking(room, start, end):
         return "Конец брони должен быть позже начала"
     if start < now:
         return "Нельзя бронировать время в прошлом"
+    if start > now + MAX_BOOKING_DAYS:
+        return "Нельзя бронировать дальше, чем на 30 дней от текущей даты"
     if end - start < MIN_DURATION:
         return f"Минимальная длительность брони — {MIN_DURATION.seconds // 60} минут"
     if end - start > MAX_DURATION:
