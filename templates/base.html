@@ -8,6 +8,7 @@
 </head>
 <body>
     <nav>
+        <a href="{{ url_for('about') }}">О проекте</a>
         {% if current_user.is_authenticated %}
             <a href="{{ url_for('rooms') }}">Аудитории</a>
             <a href="{{ url_for('user') }}">Личный кабинет</a>

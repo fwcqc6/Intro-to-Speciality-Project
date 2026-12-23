@@ -99,10 +99,18 @@ def logout():
     logout_user()
     return redirect(url_for("login"))
 
+
 @app.route("/")
 @login_required
 def index():
-    return redirect(url_for("rooms"))
+    return redirect(url_for("about"))
+
+
+@app.route("/about")
+def about():
+    """О проекте."""
+    return render_template("about.html")
+
 
 @app.route("/rooms")
 @login_required
