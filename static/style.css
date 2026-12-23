@@ -30,3 +30,18 @@ form.inline { display: inline; }
     height: auto;
     border-radius: 8px;
 }
+
+.site-footer {
+    margin-top: 40px;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+.site-footer a {
+    color: #666;
+}
