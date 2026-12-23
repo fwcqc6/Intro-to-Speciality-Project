@@ -1,5 +1,5 @@
 from config import app, db
-from models import User, Booking, Room
+from models import User, Booking, Room, Photo
 
 from flask import render_template, request
 from flask import redirect, url_for
@@ -124,6 +124,8 @@ def rooms():
 def book(room_id):
     """Забронировать аудиторию."""
     room = db.get_or_404(Room, room_id)
+    photos = db.session.scalars(db.select(Photo).filter_by(room_id=room.id).order_by(Photo.filename)).all()
+    
     if request.method == "POST":
 
         year = datetime.now().year
@@ -133,7 +135,7 @@ def book(room_id):
             end_time = datetime.strptime(request.form["end_time"],"%H-%M")
         except(ValueError, TypeError):
             error = "Некорректный формат даты или времени"
-            return render_template("book.html", room=room, error=error,
+            return render_template("book.html", room=room, photos=photos, error=error,
                                     date_value=request.form["date"],
                                     start_value=request.form["start_time"],
                                     end_value=request.form["end_time"])
@@ -148,7 +150,7 @@ def book(room_id):
             if find_conflict(room.id, start, end):
                 error = "Аудитория занята в это время (с учётом буфера 15 минут)"
         if error:
-            return render_template("book.html", room=room, error=error,
+            return render_template("book.html", room=room, photos=photos, error=error,
                                     date_value=request.form["date"],
                                     start_value=request.form["start_time"],
                                     end_value=request.form["end_time"])
@@ -159,7 +161,7 @@ def book(room_id):
         db.session.commit()
         return redirect(url_for("user"))
 
-    return render_template("book.html", room=room)
+    return render_template("book.html", room=room, photos=photos)
 
 
 @app.route("/cancel/<int:booking_id>", methods=["POST"])

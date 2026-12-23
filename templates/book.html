@@ -6,6 +6,20 @@
 
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 
+{% if photos %}
+<details class="room-photos">
+    <summary>Показать фотографию аудитории</summary>
+    {% for room_photo in photos %}
+    <div class="photo-grid">
+        <img src="{{ url_for('static', filename='images/' ~ room_photo.filename) }}"
+            alt="Фото аудитории: {{ room.name }}" loading="lazy">
+    </div>
+    {% endfor %}
+</details>
+{% else %}
+<p>У этой аудитории пока нет фотографий</p>
+{% endif %}
+
 <!-- FORM SECTION -->
 <form method="post">
     <p>

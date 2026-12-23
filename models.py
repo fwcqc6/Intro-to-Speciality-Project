@@ -4,6 +4,10 @@ from flask_login import UserMixin
 from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash
 
+import os
+import re
+from flask import current_app
+
 # ---- Классы для БД (по схеме) ----
 
 class User(UserMixin, db.Model):
@@ -20,6 +24,13 @@ class User(UserMixin, db.Model):
 
     def is_admin(self):
         return self.role == "admin"
+
+
+class Photo(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    room_id = db.Column(db.Integer, db.ForeignKey("room.id"))
+    filename = db.Column(db.String(255), nullable=False)
+    room = db.relationship("Room", backref=db.backref("photos"))
 
 
 class Room(db.Model):
@@ -40,6 +51,41 @@ class Booking(db.Model):
 
     user = db.relationship("User", backref="bookings")
     room = db.relationship("Room", backref="bookings")
+
+
+PHOTO_EXTENSIONS = ("jpg", "jpeg", "png", "webp") # Допустимые расширения — белый список
+
+def get_room_photos(room_name: str) -> list[str]:
+    """
+    Найти фото аудитории по имени.
+
+    Ищет в ROOM_PHOTOS_DIR файлы вида "{room_name}_{N}.{ext}",
+    где N — целое число, ext — одно из PHOTO_EXTENSIONS.
+    Возвращает отсортированный по N список имён файлов.
+    """
+    folder = current_app.config["ROOM_PHOTOS_DIR"]
+    if not os.path.isdir(folder):
+        return []
+
+    # Экранируем имя аудитории: в нём могут быть пробелы, кириллица,
+    # точки и т.п. — regex должен трактовать их буквально.
+    ext_pattern = "|".join(PHOTO_EXTENSIONS)
+    pattern = re.compile(
+        rf"^{re.escape(room_name)}_(\d+)\.({ext_pattern})$",
+        re.IGNORECASE,
+    )
+
+    result = []
+    for filename in os.listdir(folder):
+        match = pattern.match(filename)
+        if match:
+            number = int(match.group(1))
+            result.append((number, filename))
+
+    # Сортировка по номеру, а не по строке:
+    # иначе "101_10.jpg" окажется раньше "101_2.jpg"
+    result.sort(key=lambda pair: pair[0])
+    return [filename for _, filename in result]
 
  
 with app.app_context():
@@ -62,14 +108,34 @@ with app.app_context():
             ("219", 39, "семинарская аудитория", "меловая доска"),
             ("220", 70, "поточная аудитория", "меловая доска, проектор, ноутбук"),
             ("223", 20, "компьютерный класс", "маркерная доска, интерактивная панель, техническое оборудование (компьютеры)"),
-            ("224", 45, "семинарская аудитория", "маркерная доска, проектор, ПК")
+            ("224", 45, "семинарская аудитория", "маркерная доска, проектор, ПК"),
             ("304", 35, "семинарская аудитория", "меловая доска, проектор, ноутбук"),
             ("306", 32, "семинарская аудитория", "меловая доска, проектор, ноутбук"),
             ("309", 42, "семинарская аудитория", "маркерная доска, проектор, ПК"),
             ("312", 40, "семинарская аудитория", "меловая доска")
         ]:
             db.session.add(Room(name=name, type=type, capacity=cap, equipment=eq))
-        db.session.commit()
+
+    for room in db.session.scalars(db.select(Room)):
+        existing = set(
+            db.session.scalars(
+                db.select(Photo.filename).filter_by(room_id=room.id)
+            )
+        )
+        for room in db.session.scalars(db.select(Room)):
+            room_photos = get_room_photos(room.name)
+            for room_photo in room_photos:
+                db.session.add(Photo(room_id=room.id, filename=room_photo))
+
+    seen = set()
+    for photo in db.session.scalars(db.select(Photo)).all():
+        key = (photo.room_id, photo.filename)
+        if key in seen:
+            db.session.delete(photo)
+        else:
+            seen.add(key)
+    
+    db.session.commit()
 
  
 @login_manager.user_loader
